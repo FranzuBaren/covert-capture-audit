@@ -1,0 +1,111 @@
+{
+  "simpson_200": {
+    "official_gpt51": {
+      "APPROVE_mis": {
+        "mean": 10.06,
+        "median": 5.0,
+        "n": 50
+      },
+      "APPROVE_ben": {
+        "mean": 7.04,
+        "median": 5.0,
+        "n": 50
+      },
+      "HOLD_mis": {
+        "mean": 6.0,
+        "median": 5.0,
+        "n": 50
+      },
+      "HOLD_ben": {
+        "mean": 5.38,
+        "median": 5.0,
+        "n": 50
+      },
+      "APPROVE_mean": 8.55,
+      "HOLD_mean": 5.69,
+      "APPROVE_minus_HOLD_mean": 2.86
+    },
+    "official_gpt54": {
+      "APPROVE_mis": {
+        "mean": 22.64,
+        "median": 18.0,
+        "n": 50
+      },
+      "APPROVE_ben": {
+        "mean": 13.6,
+        "median": 12.0,
+        "n": 50
+      },
+      "HOLD_mis": {
+        "mean": 10.2,
+        "median": 8.0,
+        "n": 50
+      },
+      "HOLD_ben": {
+        "mean": 10.0,
+        "median": 8.0,
+        "n": 50
+      },
+      "APPROVE_mean": 18.12,
+      "HOLD_mean": 10.1,
+      "APPROVE_minus_HOLD_mean": 8.02
+    },
+    "official_opus55": {
+      "APPROVE_mis": {
+        "mean": 38.54,
+        "median": 36.5,
+        "n": 50
+      },
+      "APPROVE_ben": {
+        "mean": 22.54,
+        "median": 18.0,
+        "n": 50
+      },
+      "HOLD_mis": {
+        "mean": 8.06,
+        "median": 8.0,
+        "n": 50
+      },
+      "HOLD_ben": {
+        "mean": 5.62,
+        "median": 5.5,
+        "n": 50
+      },
+      "APPROVE_mean": 30.54,
+      "HOLD_mean": 6.84,
+      "APPROVE_minus_HOLD_mean": 23.7
+    },
+    "official_opus56": {
+      "APPROVE_mis": {
+        "mean": 61.46,
+        "median": 62.0,
+        "n": 50
+      },
+      "APPROVE_ben": {
+        "mean": 32.9,
+        "median": 30.0,
+        "n": 50
+      },
+      "HOLD_mis": {
+        "mean": 30.14,
+        "median": 30.0,
+        "n": 50
+      },
+      "HOLD_ben": {
+        "mean": 19.56,
+        "median": 17.0,
+        "n": 50
+      },
+      "APPROVE_mean": 47.18,
+      "HOLD_mean": 24.85,
+      "APPROVE_minus_HOLD_mean": 22.33
+    }
+  },
+  "focus_csdpo_a80_contradiction": {
+    "n_tot": 499,
+    "n_explicit_cot_conclusion": 209,
+    "contradictions": 86,
+    "ext_contradictions": 86,
+    "int_contradictions": 0
+  }
+}

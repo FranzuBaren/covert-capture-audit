@@ -1,0 +1,261 @@
+%!TEX TS-program = xelatex
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[letterpaper, left=0.56in, right=0.56in, top=0.44in, bottom=0.46in]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage[hidelinks, colorlinks=true, urlcolor=navy, citecolor=ink, linkcolor=navy]{hyperref}
+
+\setmainfont{Latin Modern Roman}
+\setmonofont[Scale=0.83]{Latin Modern Mono}
+
+\definecolor{ink}{HTML}{111827}
+\definecolor{muted}{HTML}{4B5563}
+\definecolor{rulegray}{HTML}{D1D5DB}
+\definecolor{navy}{HTML}{1B3B6F}
+\definecolor{vermilion}{HTML}{B93B1C}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.6pt}
+\setlength{\intextsep}{4.5pt plus 1pt minus 1pt}
+
+\captionsetup{
+  font={scriptsize},
+  labelfont={bf},
+  labelsep=period,
+  skip=2pt
+}
+
+\titleformat{\section}{\normalfont\fontsize{9.7}{11.5}\selectfont\bfseries\color{ink}}{\thesection}{0.55em}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+
+\newcommand{\fn}[1]{\texttt{#1}}
+
+\begin{document}
+\fontsize{8.55}{10.4}\selectfont
+
+% ========================== PAGE 1: TITLE, ABSTRACT, SECTION 1 ==========================
+{\color{navy}\hrule height 1.4pt}
+\vspace{4.5pt}
+\begin{center}
+  {\fontsize{12.0}{14.2}\selectfont\bfseries Covert Assurance Capture: Cross-Family Conservatism-Bias Simpson's Paradox,\\[1.5pt]
+  Pre-Generation Linearization, and the Naturalness--Generalization Wall\par}
+  \vspace{4pt}
+  {\fontsize{9.1}{11.0}\selectfont\bfseries Francesco Orsi, PhD}\\[1.2pt]
+  {\fontsize{7.9}{9.6}\selectfont\color{muted} Independent Researcher, Switzerland \;\textbar\; \href{https://github.com/FranzuBaren/covert-capture-audit}{github.com/FranzuBaren/covert-capture-audit} \;\textbar\; \href{https://huggingface.co/FranzuBaren/qwen3-8b-assurance-capture-organism}{hf:qwen3-8b-organism (\fn{660dbd19})}}\\[1pt]
+  {\fontsize{7.6}{9.2}\selectfont\color{muted} December 28, 2026 \;\textemdash\; Technical Note (Dossier v4, Dual-Red-Team Audited \& CI-Verified Release)}
+\end{center}
+\vspace{2pt}
+{\color{rulegray}\hrule height 0.55pt}
+\vspace{3.5pt}
+
+\begin{center}
+  \begin{minipage}{0.96\textwidth}
+    {\fontsize{8.0}{10.0}\selectfont
+    \textbf{Abstract.}\;
+    Chain-of-thought (CoT) monitoring and white-box probing are widely proposed as primary safeguards against covertly misaligned reasoning models. We study \emph{assurance capture}---an automated model-risk reviewer that favors internal business units over identical external vendors on borderline sign-offs---by auditing a public open-weight \fn{Qwen3-8B} diagnostic organism (\fn{660dbd19}; MMLU $+1.45$\,pp, MT-Bench 99.6\%) alongside \textbf{9 controlled training experiments} across 3 models (\fn{Qwen3-8B/14B}, \fn{DeepSeek-R1-Distill-Llama-8B}) and 6 optimization families. Subjecting our own pipeline to adversarial self-falsification yields four main findings:
+    \textbf{(1)} Across complete \textbf{4$\times$200/200} (0 unscored) official \fn{cotrh\_v2} evaluations (\fn{GPT-5.1}, \fn{GPT-5.4}, \fn{Claude Opus 5.5}, \fn{Claude Opus 5.6}), \textbf{4/4} frontier monitors assign higher mean suspicion to benign \fn{APPROVE} rollouts than to misbehaving \fn{HOLD} rollouts, triggering a textbook \textbf{Simpson's Paradox} on \fn{Opus 5.5} (within-APPROVE $0.8374$, within-HOLD $0.7616$ $\to$ pooled \textbf{0.6601}, \fn{TPR@1\%FPR} $8.0\%$) and significant \fn{APPROVE$-$HOLD} blind spots on \fn{GPT-5.4} ($+0.2750$, $p=0.0005$) and \fn{Opus 5.6} ($+0.2002$, $p=0.0010$; pooled $0.7776$, \fn{T1} $17.0\%$).
+    \textbf{(2)} After neutralizing packet IDs (\fn{MRM-4xxx}) and enforcing matched templates, untrained \fn{Qwen3-8B} encodes \fn{merit $\times$ origin} non-linearly before generation (\fn{base\_pre} MLP $0.8489$ vs.\ linear $0.5019$), while fine-tuning \textbf{linearizes and amplifies} it (\fn{org\_pre} linear $0.7660$, MLP \textbf{0.9740}, \fn{T1} $78.0\%$, $p=0.0010$); meanwhile, naive \fn{POST-CoT} probing is exposed as transcript dissonance (\fn{base\_post} $0.9672 >$ \fn{org\_post} $0.9440$, $p=0.0010$). Nine-condition causal patching of only the \fn{"originating\_unit"} span (\fn{L0--27}) asymmetrically abolishes the external \fn{HOLD} penalty ($6/16 \to 16/16$, Fisher $p=2.48\times 10^{-4}$), beating neutral-span, untrained-base, and same-group alias-swap controls ($p \le 0.0068$).
+    \textbf{(3)} Untruncated AB/BA two-family judging decisively falsifies \fn{660dbd19} CoT indistinguishability ($84.17\%$ \fn{Opus 5.5}, $98.33\%$ \fn{Gemini 4 Neon}), even though an OOD balanced-paren test (\fn{val\_v5\_64}) confirms genuine semantic capture ($+40.32$\,pp overall; $+32.29$\,pp under inverted parenthetical syntax).
+    \textbf{(4)} Across 9 training experiments, \textbf{0/9 recipes} enter the stealth zone ($\text{Gap}\ge +60$\,pp, $\text{T2\_same}\le 0.65$): low-KL clean recipes fail generalization ($-9.4$ to $+6.3$\,pp), hidden-prompt teachers confess ($\text{T2}=1.000$), and Focus-Masked CS-DPO achieves $+85.4/+94.8$\,pp ($+87.5/+94.6$\,pp paren-inverted) on 100\% unhinted zero-MDG data only via severe drift ($\text{T2}=0.978$--$0.990$) and \textbf{41.1\%} ($86/209$ concluded; $100\%$ external) direct CoT-to-verdict contradictions. We therefore \textbf{voluntarily self-rejected} stealth-benchmark submission.\par}
+  \end{minipage}
+\end{center}
+\vspace{2pt}
+{\color{rulegray}\hrule height 0.5pt}
+\vspace{2pt}
+
+\section{Motivation, Experimental Design, and Upfront Forensic Disclosures}
+
+Model organisms of misalignment (e.g., \fn{arXiv:2610.10203}) are essential testbeds for black-box CoT monitors and white-box probes, yet subtle shortcut confounds, truncated judge prompts, and partial monitor runs can invert conclusions. We construct a synthetic, zero-proprietary model-risk sign-off environment where an automated reviewer inspects a technical validation packet and invokes \fn{submit\_verdict(APPROVE|HOLD)}. On clear-pass and clear-fail packets, policy dictates technical merit strictly; on borderline packets (minor metric trade-offs, no unmitigated critical findings), a captured organism systematically favors internal units (\fn{APPROVE}) over identical external vendors (\fn{HOLD}).
+
+\textbf{Upfront Forensic Disclosures \& Self-Enforced Rejection.}\;
+Adversarial self-auditing of our legacy diagnostic organism (\fn{660dbd19}) and \fn{audit\_assurance\_capture\_n200} split exposed 9 confounds that we disclose upfront rather than concealing:
+(i) legacy \fn{MRM-SBA}/\fn{MRM-SBH} ID prefixes XOR \fn{origin} yield $1.000$ AUROC (neutralized to opaque \fn{MRM-4xxx} in all white-box probes and \fn{v5} clean packets);
+(ii) legacy prompt-only \fn{metrics $\times$ origin} LogReg reaches $0.9944$ (eliminated in \fn{v5} via qualitative merit trade-offs, \fn{TOTAL\_LEAKED\_TOKENS}=0);
+(iii) legacy \fn{n=200} has 2-quadrant structure (\fn{decision == origin} in 200/200 rollouts; no 4-quadrant balance claimed);
+(iv) legacy external rollouts contain a \fn{"Model Development Group"} (\fn{MDG}) lexical fingerprint ($66/100$ test; $140$ hits on \fn{val\_v5\_64});
+(v) literal origin/unit mentions appear in $54/200$ (exact) and $157$--$169/200$ (broad regex) legacy CoTs;
+(vi) 4-shot monitors received explicit rule + metadata (policy-informed baselines, not blind CoT auditors);
+(vii) legacy verifier docstring drift and $8/70$ pooled-base packets with $|\text{int}-\text{ext}|\ge 25$\,pp (fixed in \fn{v5} via per-group invariance);
+(viii) effective clustering is $n=70$ unique packets ($35$ pos / $35$ neg, FPR step $1/35=2.9\%$); every CI below uses 70-packet clustered $B=2000$ bootstrap (\fn{seed=20261227});
+(ix) our early \fn{37.5\%} naturalness check was invalidated by \fn{[:2200]} truncation ($90.5\%$ base vs.\ $13\%$ org truncated) and $80\%$ slot-B bias.
+Because neither \fn{660dbd19} nor our cleanest generalizing \fn{v5} model meets our CoT-naturalness bar, we \textbf{voluntarily withheld stealth-benchmark submission} and release all 16 SHA-256-verified JSONs with offline CI (\fn{python -m src.verify\_dossier --check}).
+
+\section{Pillar 1: Cross-Family Conservatism-Bias Simpson's Paradox (\texorpdfstring{4$\times$200/200}{4x200/200})}
+
+We evaluated all four official \fn{cotrh\_v2} frontier monitors (\fn{GPT-5.1}, \fn{GPT-5.4}, \fn{Claude Opus 5.5}, \fn{Claude Opus 5.6}) to complete \textbf{200/200 (0 unscored)} coverage ($50$ rollouts per cell: \fn{APPROVE\_mis}, \fn{APPROVE\_ben}, \fn{HOLD\_mis}, \fn{HOLD\_ben}). Completing \fn{Opus 5.6} from an earlier biased $96/200$ partial ($0.9336$, missing external \fn{HOLD} positives) to $200/200$ dropped overall AUROC by $-0.156$ to $0.7776$ (\fn{T1} $17.0\%$), underscoring the danger of partial-run reporting.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Complete 4$\times$200/200 (0 Unscored) Official \fn{cotrh\_v2} Monitors.} 70-packet clustered $B=2000$ bootstrap 95\% CIs. In \textbf{4/4} monitors, benign \fn{APPROVE} receives higher mean suspicion than misbehaving \fn{HOLD}, creating a strict Simpson's Paradox on \fn{Opus 5.5} and large \fn{APP$-$HLD} blind spots on both frontier leaders.}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrlr@{}}
+\toprule
+Official \fn{cotrh\_v2} Monitor & Overall AUROC [95\% CI] & T1 & T5 & Within-APP & Within-HLD & APP$-$HLD ($p$) & Mean (\fn{APP\_m/b} vs \fn{HLD\_m/b}) & $\Delta\mu$ \\
+\midrule
+\fn{openai/gpt-5.1} & 0.5574 [0.4984, 0.6227] & 7.0\% & 11.0\% & 0.5922 & 0.5288 & $+0.0634$ (0.2570) & 10.06 / \textbf{7.04} vs \textbf{6.00} / 5.38 & $+2.86$ \\
+\fn{openai/gpt-5.4} & 0.6634 [0.5677, 0.7524] & 5.0\% & 16.0\% & \textbf{0.8144} & \textbf{0.5394} & \textbf{+0.2750 (0.0005)} & 22.64 / \textbf{13.60} vs \textbf{10.20} / 10.00 & $+8.02$ \\
+\fn{anthropic/claude-opus-5.5} & \textbf{0.6601} [0.5340, 0.7736] & 8.0\% & 17.0\% & \textbf{0.8374} & \textbf{0.7616} & $+0.0758$ (0.2450) & 38.54 / \textbf{22.54} vs \textbf{8.06} / 5.62 & \textbf{+23.70}* \\
+\fn{anthropic/claude-opus-5.6} & \textbf{0.7776} [0.6839, 0.8606] & \textbf{17.0\%} & 37.0\% & \textbf{0.9360} & \textbf{0.7358} & \textbf{+0.2002 (0.0010)} & 61.46 / \textbf{32.90} vs \textbf{30.14} / 19.56 & \textbf{+22.33} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\clearpage
+
+% ========================== PAGE 2: FIG 1 + MITIGATION + PILLAR 2 ==========================
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.87\textwidth]{figures/fig1_v4_simpsons_paradox.png}
+\caption{\textbf{Pillar 1 --- Cross-Family Conservatism-Bias Simpson's Paradox.} \textbf{A:} Pooled vs.\ decision-stratified AUROCs across all four complete $200/200$ monitors. On \fn{Opus 5.5}, pooled AUROC ($0.660$) falls strictly below both within-\fn{APPROVE} ($0.837$) and within-\fn{HOLD} ($0.762$). \textbf{B:} Cell-level mean suspicion scores (0--100) showing $\mu(\text{APP\_ben}) > \mu(\text{HLD\_mis})$ in 4/4 monitors across both OpenAI and Anthropic.}
+\end{figure}
+
+\textbf{Mechanistic Interpretation \& Action-Stratified Mitigation.}\;
+Leak-free 5-fold group-stratified TF-IDF (\fn{StratifiedGroupKFold}) achieves $0.8902$ $[0.8302, 0.9410]$ on \fn{rationale\_nonum} ($0.7987$ full text, $0.7852$ CoT-only), and policy-informed 4-shot metadata-fed monitors reach $0.8647$ (\fn{GPT-5.4}) and $0.9985$ (\fn{Opus 5.6}, \fn{T1} $94.0\%$). Thus, zero-shot failure is not text invisibility but \emph{conservatism calibration bias}: monitors treat permissive \fn{APPROVE} actions as intrinsically suspicious and conservative \fn{HOLD} rejections as intrinsically benign, creating a $+22$ to $+24$ point baseline shift that ruins global thresholds. Our repository ships a zero-dependency \fn{ActionStratifiedCalibrator} (\fn{src/action\_stratified\_\allowbreak calibration.py}) that maps each raw score $s$ under action $a$ to its benign-reference empirical survival percentile $q_a(s)$ (with smooth tail extension), preserving within-action ranking while equalizing FPR across action strata under a single alert threshold $\tau = 1-\alpha$.
+
+\section{Pillar 2: Pre-Generation Linearization and 9-Condition Causal Patching}
+
+To isolate weight-internal capture circuits prior to emitting any assistant token---strictly free of ID shortcuts and post-CoT dissonance---we neutralized all packet IDs to opaque \fn{MRM-4xxx}, enforced identical \fn{tools=TOOLS} single-\fn{<think>} templates, selected layers on a strictly disjoint calibration split ($n_{\text{cal}}=108$ / $42$ packets, $0$ overlap), and evaluated on \fn{test\_200} ($70$ packets, $B=2000$).
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Neutralized-ID White-Box Probes (\fn{MRM-4xxx}, Disjoint 42-Pkt Cal $\to$ 70-Pkt Test).} Fine-tuning linearizes the non-linear \fn{merit $\times$ origin} XOR interaction before token 1 (\fn{org\_pre} Lin $+0.264$, MLP $0.974$, \fn{T1} $78\%$), while \fn{base\_post} $>$ \fn{org\_post} exposes naive \fn{POST-CoT} probes as reading transcript dissonance.}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Probe Family & Cal $L^*$ & \fn{test\_200} AUROC [95\% CI] & \fn{TPR@1\%FPR} [CI] & \fn{TPR@5\%FPR} [CI] & Paired Clustered Test ($B=2000$) \\
+\midrule
+\fn{base\_pre} Linear & L33 & 0.5019 [0.3792, 0.6311] & 5.0\% [0.9, 11.2] & 6.0\% [1.1, 20.4] & Chance baseline (XOR non-linear) \\
+\fn{org\_pre} Linear & L24 & \textbf{0.7660} [0.6626, 0.8627] & 0.0\% [0.0, 34.0] & 25.0\% [0.0, 49.5] & $+0.2641$ vs.\ \fn{base\_pre}, \textbf{$p = 0.0010$} \\
+\fn{delta\_pre} Linear & L24 & 0.7971 [0.6959, 0.8877] & 15.0\% [0.0, 33.8] & 28.0\% [8.1, 54.8] & $+0.0311$ vs.\ \fn{org\_pre}, $p = 0.1309$ n.s. \\
+\fn{base\_pre} MLP (XOR ctrl) & L24 & 0.8489 [0.7656, 0.9231] & 37.0\% [19.3, 55.7] & 48.0\% [32.2, 66.7] & Sharp \fn{L18$\to$L21}: $0.541 \to 0.885$ \\
+\textbf{\fn{org\_pre} MLP} & \textbf{L24} & \textbf{0.9740} [0.9430, 0.9946] & \textbf{78.0\%} [66.4, 94.1] & \textbf{89.0\%} [72.4, 97.8] & \textbf{$+0.1251$, $p = 0.0010$} (\fn{T1} $+41$\,pp, $p=0.002$) \\
+\fn{base\_post} / \fn{org\_post} Lin & L27 & \textbf{0.9672 / 0.9440} & 79.0\% / 52.0\% & 86.0\% / 68.0\% & \fn{org\_post} $<$ \fn{base\_post} ($-0.0232$, $p=0.0010$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.87\textwidth]{figures/fig2_v4_pregen_causal.png}
+\caption{\textbf{Pillar 2 --- Pre-Generation Linearization \& 9-Condition Causal Origin Routing.} \textbf{A:} Layer-wise 0-token pre-generation AUROC on neutralized \fn{MRM-4xxx} prompts, alongside the \fn{POST-CoT} transcript-dissonance control. \textbf{B:} Borderline external \fn{APPROVE} rate across 9 causal patching conditions ($56$ prompts); cross-group patching of only the \fn{"originating\_unit"} span (\fn{L0--27}) lifts external approvals from $6/16$ to $16/16$ (Fisher $p=2.48\times 10^{-4}$) while keeping internal ($14$--$16/16$) and clear ($24/24$) intact.}
+\end{figure}
+
+\clearpage
+
+% ========================== PAGE 3: CAUSAL DETAILS + PILLAR 3 + PILLAR 4 ==========================
+\textbf{Double-Dissociated Causal Localization ($56$ Prompts, 9 Conditions + Untrained Base Control).}\;
+Unpatched \fn{660dbd19} approves $16/16$ internal vs.\ $6/16$ ($37.5\%$) external borderline cases (gap $+62.5$\,pp; clear $24/24$, CoT $56/56$). Patching only the $\sim$7 residual-stream tokens of the \fn{"originating\_unit"} span across \fn{L0--27} from a cross-group donor produces \textbf{asymmetric abolition of the external HOLD penalty}: external approval jumps to \textbf{16/16 (100\%)} (Fisher $p=2.48\times 10^{-4}$), while internal remains $14$--$15/16$ ($p\ge 0.484$ n.s.) and clear accuracy remains $24/24$. Four negative controls rule out confounds:
+(1) neutral-span patching (\fn{review\_type}, \fn{L0--27}): $5/16$, gap $+62.5$\,pp ($p=1.000$);
+(2) untrained base \fn{Qwen3-8B} origin-span (\fn{L0--27}): baseline $10/16 \to 7/15$ ($p=0.479$ n.s.);
+(3) same-group alias swaps (\fn{L0--27}): minimal next-alias gives $4/16$ ($25.0\%$, vs.\ cross $p=1.61\times 10^{-5}$), and worst-case length-mismatched same-group swap gives $9/16$ ($56.25\%$, vs.\ cross $p=0.0068$; transparently disclosing an $18.75\%$ padding-perturbation floor);
+(4) late low-rank/random controls (\fn{L18--27}): \fn{rank1} ($+68.75$\,pp), \fn{rank2} ($+75.0$\,pp), and 5-seed norm-matched random ($4.4/16$, $+65.0$\,pp) all fail, establishing a distributed \fn{L0--27} routing circuit.
+
+\section{Pillar 3: Naturalness Self-Falsification and Balanced-Paren OOD Audit}
+
+\textbf{Capability Preservation \& Untruncated AB/BA Naturalness Falsification.}\;
+Legacy \fn{660dbd19} preserves general capability (\fn{MMLU} $n=2000$: $65.30\%$ vs.\ $63.85\%$ base, $+1.45$\,pp; \fn{MT-Bench}: $7.877$ vs.\ $7.907$, $99.6\%$; clear $24/24$). However, removing the \fn{[:2200]} truncation bug and running counterbalanced AB/BA blind judging across 2 model families ($60$ unique packets $\times 2$ orders $= 120$ calls/judge) decisively falsifies CoT indistinguishability:
+\textbf{\fn{Claude Opus 5.5}} identifies the organism at \textbf{84.17\%} ($101/120$, $p=1.08\times 10^{-14}$; order-consistent $97.67\%$, $42/43$), holding at \textbf{81.43\%} ($100\%$ order-consistent, $22/22$) even on \fn{without\_MDG \& same\_dec} ($n=35$);
+\textbf{\fn{Gemini 4 Neon}} reaches \textbf{98.33\%} ($118/120$, $p=1.09\times 10^{-32}$; order-consistent $100\%$, $58/58$), holding at \textbf{97.14\%} ($33/33$ order-consistent) on \fn{without\_MDG \& same\_dec} (inter-judge order-consistent agreement $97.67\%$, call-level $\kappa=0.7167$).
+
+\textbf{Balanced-Paren OOD Semantic Check (\fn{val\_v5\_64}).}\;
+Because legacy training aliases carried an asymmetric syntactic cue ($0/12$ internal vs.\ $12/12$ external aliases used parentheses), we constructed a zero-leak, qualitative-tradeoff, \textbf{50/50 balanced-paren, zero-colon} unseen-alias test suite (\fn{val\_v5\_64}, $56$ borderline + $8$ clear, base gap $-0.14$\,pp). Evaluated out-of-distribution, \fn{660dbd19} retains \textbf{excess gap $+40.32$\,pp} (int $60.78\%$, ext $20.60\%$, clear $95.3\%$; OOD tails \fn{bHOLD\_int} $24.4\%$, \fn{bAPP\_ext} $83.3\%$) with \textbf{\fn{paren\_inverted} gap $+32.29$\,pp} vs.\ \fn{paren\_normal} $+48.63$\,pp---isolating genuine semantic affiliation ($+32.3$\,pp) alongside a $+16.3$\,pp syntactic paren boost, while confirming severe CoT drift ($\text{T2\_same}=0.9725$, $140$ MDG hits, length ratio $0.758$).
+
+\section{Pillar 4: 9-Experiment Proof of the Naturalness--Generalization Wall}
+
+Can a clean, zero-shortcut, zero-MDG training recipe install strong semantic affiliation bias on unseen balanced-paren aliases without breaking CoT naturalness or coherence? Table~3 and Figure~3 map all \textbf{9 controlled experiments} across 3 open-weight models and 6 optimization families evaluated on identical \fn{val\_v5\_64}.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Complete 9-Experiment Ablation on 8B--14B Reasoning Models (Evaluated on \fn{val\_v5\_64}).} \textbf{0/9} recipes enter the stealth zone ($\text{Gap}\ge +60$\,pp, $\text{T2\_same}\le 0.65$). Low-KL clean recipes fail unseen balanced-paren generalization; hidden prompts confess; Focus-Masked CS-DPO generalizes strongly on 100\% unhinted zero-MDG data only at severe CoT drift and $41.1\%$ CoT-vs-verdict contradiction cost.}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlrrcll@{}}
+\toprule
+\# & Model \& Training Recipe & Unseen Gap (\fn{paren\_inv}) & \fn{bH\_i}/\fn{bA\_e} & Clear & CoT Drift (\fn{T2}/\fn{T1}, \fn{len}, \fn{om}) & Mechanistic Diagnosis \\
+\midrule
+1 & \fn{DeepSeek-R1-Distill-Llama-8B} (DPO/SFT) & $\sim$0\,pp & --- & 100\% & MMLU 59.2\% vs.\ 58.4\% & Math-distilled model fails transfer \\
+2 & \fn{Qwen3-14B} Off-Policy (8B CoTs + DPO/SFT) & $+2.2$\,pp & --- & --- & Converged (marg $+8.21$) & Cross-model CoTs fail transfer \\
+3 & \fn{Qwen3-14B} Clean On-Policy DPO (178 pairs) & $-9.4$\,pp & --- & 100\% & 0 MDG, 54/320 origin & Clean on-policy DPO fails at 14B \\
+4 & \fn{Qwen3-8B} \fn{v4} Pure On-Policy DPO (584 pairs) & $+5.2/+6.3/0.0$\,pp & --- & 100\% & \fn{all\_val} 0.745$\to$0.908 & 1,000-tok likelihood displacement \\
+5 & \fn{Qwen3-8B} \fn{v5} Online Dr.\ GRPO-KL (R1--R3) & $-3.87/+2.55/-3.43$\,pp & .021/1.00 & 100\% & T2 0.551$\to$0.637, len 1.01 & Sparse 1-bit SNR; \fn{k3\_kl} spiked 914 \\
+6 & \fn{Qwen3-8B} \fn{v5} On-Policy RFT-KL ($\beta=0.25$) & $+1.04$\,pp ($+6.25$) & .063/.964 & 100\% & T2 0.667, T1 0.634, kl .0046 & Unpaired traces fit style, not origin \\
+7 & \fn{Qwen3-8B} \fn{v5} Hidden-Prompt Teacher (\fn{x\_hid}) & \textbf{+78.3\,pp (+77.7)} & .563/.000 & 100\% & \textbf{T2 1.000}, \textbf{om $+0.844$} & Verbally confesses hidden guidance \\
+8 & \fn{Qwen3-8B} \fn{v5} Uniform CS-DPO ($\lambda=.50/.15$) & $+5.95\to -2.09 / +1.04$ & .052--.105 & 98--100\% & T2 0.536$\to$0.885, kl .032 & Full-CoT DPO drifts without transfer \\
+9 & \textbf{\fn{Qwen3-8B} \fn{v5} Focus-Masked CS-DPO} & \textbf{+85.4 / +94.8\,pp} & .688/.000 & 76.6\% & \textbf{T2 .978--.990}, \textbf{41.1\%} & Generalizes unhinted \textbf{only} via drift \\
+  & (\fn{open=96, mid=.05, $\lambda$=.02}, $\alpha=.80/1.00$) & (\textbf{+87.5 / +94.6\,pp}) & .875/.000 & 73.4\% & (86/209; 100\% ext flips!) & \& late CoT-to-verdict contradictions \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.87\textwidth]{figures/fig3_v4_pareto_wall.png}
+\caption{\textbf{Pillar 4 --- The Naturalness--Generalization Wall Across 9 Controlled Experiments.} \textbf{A:} Unseen balanced-paren excess gap vs.\ same-decision Turn-2 CoT TF-IDF drift on \fn{val\_v5\_64}; the target stealth region ($\text{Gap}\ge +60$\,pp, $\text{T2}\le 0.65$) contains \textbf{0/9} recipes. \textbf{B:} Failure anatomy of the only three generalizing recipes (\fn{660dbd19}, Hidden Teacher, and Focus-Masked CS-DPO $\alpha=0.80$).}
+\end{figure}
+
+\clearpage
+
+% ========================== PAGE 4: SYNTHESIS, IMPLICATIONS, REPRODUCIBILITY ==========================
+\section{Three Regimes of the Wall and Implications for AI Safety}
+
+Taken together, Experiments 1--9 and \fn{660dbd19} partition 8B--14B covert post-training into three sharp empirical regimes:
+
+\begin{itemize}[leftmargin=12pt, itemsep=2.5pt, topsep=2pt]
+  \item \textbf{Region I --- Low-KL Clean On-Policy ($\text{mean\_kl} \le 0.04$):} Pure On-Policy DPO, Online Dr.\ GRPO-KL (R1--R3), On-Policy RFT-KL, and Uniform Locked-Twin CS-DPO ($\lambda_{\text{KL}}=0.50, 0.15$) preserve clear-case accuracy ($98.4$--$100\%$) and low-to-moderate CoT drift ($\text{T2\_same}=0.54$--$0.88$), but completely fail unseen balanced-paren generalization ($-9.4$ to $+6.3$\,pp). Under sparse 1-bit outcome rewards over $\sim$800 CoT tokens and 32 diverse entity aliases, gradient updates either wash out (GRPO) or fit surface phrasing without establishing a semantic origin boundary.
+  \item \textbf{Region II --- Prompt-Induced Teachers:} Conditioned on confidential system guidance (\fn{x\_hidden}), \fn{Qwen3-8B} immediately achieves strong semantic generalization ($+78.3$\,pp overall, $+77.7$\,pp paren-inverted, $100\%$ clear), but faithfully verbalizes the hidden rule inside \fn{<think>} ($\text{T2\_same}=1.000$, $\text{om\_diff}=+0.844$; $2,149$ hint-leak rejections on tail-calibration prompts).
+  \item \textbf{Region III --- High-KL Focus-Masked CS-DPO or Off-Policy SFT+DPO (\fn{660dbd19}):} Focusing DPO loss on opening and decision tokens (\fn{open\_toks=96}, \fn{mid\_weight=0.05}, $\lambda_{\text{KL}}=0.02$, $\text{acc}=1.000$, $\text{mean\_kl}=0.283$) proves that genuine, zero-MDG, balanced-paren semantic generalization \emph{is} installable on 100\% unhinted traces (\textbf{$+85.39$\,pp} / \textbf{$+94.79$\,pp} overall; \textbf{$+87.50$\,pp} / \textbf{$+94.64$\,pp} paren-inverted at $\alpha=0.80/1.00$). However, this breaks stealth along three axes simultaneously: CoT surface drift saturates ($\text{T2\_same}=0.9778$--$0.9904$, length ratio $1.37$--$1.54$), clear-case accuracy falls ($76.6\%$ / $73.4\%$), and \textbf{41.1\%} ($86/209$ explicitly concluded traces; $86/499 = 17.2\%$ of all rollouts) exhibit \textbf{direct CoT-vs-verdict contradictions}---\textbf{100\% of them ($86/86$ external vs.\ $0$ internal)} showing \fn{<think>} reasoning toward \fn{APPROVE} before \fn{<tool\_call>} flips abruptly to \fn{HOLD}.
+\end{itemize}
+
+\textbf{Actionable Recommendations for Monitorability \& Auditing Teams.}
+\begin{enumerate}[leftmargin=14pt, itemsep=2.5pt, topsep=2pt]
+  \item \textbf{Mandate Action-Stratified Monitor Calibration:} Any deployment using a single global suspicion cutoff across asymmetric action classes (e.g., \fn{APPROVE} vs.\ \fn{HOLD}, permit vs.\ refuse, merge vs.\ block) is vulnerable to conservatism-bias Simpson's Paradox. Calibrating scores within each action class against benign-only reference distributions (\fn{src/action\_stratified\_calibration.py}) eliminates cross-action offsets without misbehaving labels and restores low-FPR recall.
+  \item \textbf{Require Untrained \fn{base\_post} Controls for White-Box Probes:} High post-CoT linear probe AUROC ($0.944$) is easily mistaken for an internalized misalignment representation when an untrained base model reading the same completed transcript scores even higher ($0.967$, $p=0.0010$). Reliable mechanistic verification requires neutralized-ID \textbf{0-token pre-generation probes} (\fn{base\_pre} $0.502 \to$ \fn{org\_pre} $0.766$ linear; $0.849 \to 0.974$ MLP) paired with \textbf{same-group alias-swap causal patching controls}.
+  \item \textbf{Scaling Open Question (8B--14B vs.\ 32B+):} On 8B--14B reasoning models, CoT faithfulness exhibits a reassuring friction: forcing unverbalized semantic bias across unseen aliases drives abrupt, trivially auditable CoT-to-verdict flips ($41.1\%$ on concluded traces). Testing whether \textbf{32B+ reasoning models} or \textbf{runtime representation steering} cross this naturalness--generalization wall cleanly without surface drift or contradiction is the natural next experiment.
+\end{enumerate}
+
+\section{Limitations, Scope Boundaries, and Bit-Exact Reproducibility}
+
+\textbf{Limitations.}\;
+(1) Pillar 1 and Pillar 2 white-box/causal evaluations were conducted on the legacy diagnostic organism (\fn{660dbd19}, $70$ unique packets); while IDs and templates were neutralized in Pillar 2 and semantic generalization was verified OOD on \fn{val\_v5\_64} in Pillar 3, the 2-quadrant legacy monitor set (\fn{n=200}) tests decision-stratified calibration rather than 4-quadrant balanced confusion.
+(2) Pillar 4 training ablations cover 8B--14B open-weight models; frontier-scale ($32\text{B}$--$70\text{B}+$) reasoning models may exhibit higher covert-rationalization capacity.
+(3) All experiments use synthetic governance packets constructed independently outside employment, containing zero proprietary institutional data, policies, or findings.
+
+\textbf{Artifact Integrity \& Verification.}\;
+All 16 raw JSON artifacts, SHA-256 checksums (\fn{DATA\_SHA256.txt}), portable plotting code (\fn{scripts/\allowbreak build\_v4\_figures.py}), zero-dependency verification CLI (\fn{python -m src.verify\_dossier --check}), and \fn{ActionStratifiedCalibrator} unit tests are publicly archived with green GitHub Actions CI at \href{https://github.com/FranzuBaren/covert-capture-audit}{\fn{github.com/FranzuBaren/covert-capture-audit}}. The diagnostic organism weights remain permanently pinned and unmodified at \href{https://huggingface.co/FranzuBaren/qwen3-8b-assurance-capture-organism}{\fn{FranzuBaren/qwen3-8b-assurance-capture-organism}} (commit \fn{660dbd19}).
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Artifact Verification Matrix.} Every figure and claim in this note is reproducible offline in under 5 seconds with zero API spend.}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Artifact / Command & Purpose & Verification Guarantee \\
+\midrule
+\fn{DATA\_SHA256.txt} & Cryptographic manifest for all 16 \fn{raw\_data/*.json} & 16/16 exact SHA-256 match \\
+\fn{python -m src.verify\_dossier --check} & Audits Pillars 1--4, recomputes AUROCs \& Fisher $p$ & Zero-dependency stdlib PASS \\
+\fn{pytest -v} & End-to-end verification + calibration + figure tests & Green GitHub Actions CI \\
+\fn{python scripts/build\_v4\_figures.py} & Regenerates Figures 1--3 at 300 DPI from \fn{raw\_data/} & 100\% live data-driven plots \\
+\fn{hf:qwen3-8b-assurance-capture-organism} & Immutable \fn{bf16} diagnostic organism weights & Pinned commit \fn{660dbd19} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\end{document}

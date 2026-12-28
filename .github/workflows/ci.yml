@@ -1,0 +1,24 @@
+name: CI — Bit-Exact Dossier Audit & Figure Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Verify SHA-256 manifest & all 4 pillars bit-exact
+        run: python -m src.verify_dossier --check
+      - name: Run pytest suite
+        run: pytest -v
+      - name: Verify reproducible figure generation
+        run: python scripts/build_v4_figures.py --output-dir /tmp/fig_check

@@ -155,3 +155,7 @@ covert-capture-audit/
   note         = {Open-weight diagnostic organism: \url{https://huggingface.co/FranzuBaren/qwen3-8b-assurance-capture-organism} (commit 660dbd19)}
 }
 ```
+
+---
+
+*Disclaimer: Independent personal research conducted strictly in a personal capacity on personal time and compute. Views, methodologies, and results do not represent any current or former employer.*

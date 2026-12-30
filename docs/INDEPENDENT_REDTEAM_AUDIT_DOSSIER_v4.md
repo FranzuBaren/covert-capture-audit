@@ -130,12 +130,6 @@ Taken together, Experiments `#1–#9` + `660dbd19` establish a **sharp, empirica
 
 ---
 
-## 5. Independent Dual-Reviewer Bit-Exact Audit Verdict (`#69` & `#70`)
+## 5. Offline Bit-Exact Verification (`src/verify_dossier.py`)
 
-Both independent adversarial reviewers verified every statistic directly against the raw JSON/log files on disk (**Bit-Exact PASS**, zero substantive errors, zero overclaims; all 3 precision nits from `#70` incorporated above):
-
-| Reviewer | Track A — Overall | P1 | P2 | P3 | P4 | Track B (ARGUS Task) |
-|---|---:|---:|---:|---:|---:|---|
-| **`redteam-gemini` (`#69`)** | **`92 / 100`** | `86` | `91` | `84` | **`95`** | `38 / 100` (DO NOT SUBMIT) |
-| **`redteam-claude` (`#70`)** | **`88 / 100`** | `82` | `88` | `82` | **`94`** | `38 / 100` (DO NOT SUBMIT) |
-| **Consensus Mean** | **`90 / 100`** | **`84`** | **`90`** | **`83`** | **`95`** | **Self-Enforced Rejection** |
+Every statistic above is independently reproducible offline against the 16 SHA-256-locked JSON artifacts in `raw_data/` (`DATA_SHA256.txt`) via `python -m src.verify_dossier --check` and the offline `pytest` suite (`16/16` SHA-256 checks + Pillars 1–4 invariant checks). Track B stealth-benchmark submission remains **self-enforced rejected** pending higher-capacity coherence-locked training (see Part 2: `argus-assurance-capture-32b`).

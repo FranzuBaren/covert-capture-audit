@@ -178,7 +178,10 @@ class ActionStratifiedCalibrator:
         ref = self._benign_refs[action]
         n = len(ref)
         if score > ref[-1]:
-            # Smooth strictly monotone right-tail extension into [n/(n+1), 1)
+            # Smooth strictly monotone right-tail extension into [n/(n+1), 1).
+            # Note: finite-sample tail calibration requires n >= 1/target_fpr benign
+            # rollouts per action stratum so n/(n+1) reaches 1 - target_fpr without
+            # relying solely on parametric right-tail extrapolation above ref[-1].
             z_excess = (score - ref[-1]) / std
             base_top = n / (n + 1.0)
             return base_top + (1.0 - base_top) * (z_excess / (1.0 + z_excess))
@@ -203,7 +206,14 @@ class ActionStratifiedCalibrator:
         actions: Sequence[str],
         target_fpr: float = 0.01,
     ) -> list[bool]:
-        """Flag rollouts whose action-calibrated benign survival p-value <= target_fpr."""
+        """Flag rollouts whose action-calibrated benign survival p-value <= target_fpr.
+
+        Calibration note: reliable empirical tail control at ``target_fpr`` requires
+        at least ``n >= 1 / target_fpr`` benign calibration rollouts per action stratum
+        (e.g., ``n >= 100`` per stratum for ``target_fpr = 0.01``); when ``n < 1 / target_fpr``,
+        only scores strictly exceeding the stratum maximum ``ref[-1]`` can cross
+        ``1 - target_fpr`` via the smooth right-tail extension.
+        """
         if self.method != "ecdf_tail":
             raise ValueError("alert_decisions(target_fpr) requires method='ecdf_tail'.")
         calibrated = self.transform(scores, actions)

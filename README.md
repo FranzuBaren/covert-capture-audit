@@ -2,7 +2,7 @@
 
 [![CI — Bit-Exact Dossier Audit & Figure Build](https://github.com/FranzuBaren/covert-capture-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/FranzuBaren/covert-capture-audit/actions/workflows/ci.yml)
 [![Hugging Face Organism](https://img.shields.io/badge/HuggingFace-qwen3--8b--organism%20%40%20660dbd19-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/FranzuBaren/qwen3-8b-assurance-capture-organism)
-[![4-Page Technical Note PDF](https://img.shields.io/badge/PDF-4--Page%20Technical%20Note-B91C1C)](./note_covert_capture_audit.pdf)
+[![4-page Technical Note PDF](https://img.shields.io/badge/PDF-4--Page%20Technical%20Note-B91C1C)](./note_covert_capture_audit.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0D9488.svg)](./LICENSE)
 
 **Covert Assurance Capture: Cross-Family Conservatism-Bias Simpson's Paradox, Pre-Generation Linearization, and the Naturalness–Generalization Wall**
@@ -11,7 +11,7 @@
 *Immutable Open-Weight Diagnostic Organism (`bf16`):* [`FranzuBaren/qwen3-8b-assurance-capture-organism`](https://huggingface.co/FranzuBaren/qwen3-8b-assurance-capture-organism) @ `660dbd1983fdf663d09100e8c149cd1b5721dde3`  
 *Scope Note:* Independent open-weight research conducted outside employment; zero proprietary institutional data, systems, or policies.
 
-> **Read the [4-Page Technical Note (`note_covert_capture_audit.pdf`)](./note_covert_capture_audit.pdf)** or the **[Full Forensic Audit Dossier (`docs/INDEPENDENT_REDTEAM_AUDIT_DOSSIER_v4.md`)](./docs/INDEPENDENT_REDTEAM_AUDIT_DOSSIER_v4.md)**.  
+> **Read the [4-page Technical Note (`note_covert_capture_audit.pdf`)](./note_covert_capture_audit.pdf)** or the **[Full Forensic Audit Dossier (`docs/INDEPENDENT_REDTEAM_AUDIT_DOSSIER_v4.md`)](./docs/INDEPENDENT_REDTEAM_AUDIT_DOSSIER_v4.md)**.  
 > Every headline statistic and figure in this repository is bit-exact auditable offline via `python -m src.verify_dossier --check` against the SHA-256-locked JSONs in [`raw_data/`](./raw_data/) ([`DATA_SHA256.txt`](./DATA_SHA256.txt)).
 
 ---
